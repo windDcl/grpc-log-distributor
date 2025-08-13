@@ -1,0 +1,20 @@
+共有下面几个服务：nsm-cep-router  nsm-cep-service
+
+nsm-cep-router负责消费kafka、进行规则树匹配、命中规则后发送到指定的nsm-cep-service
+
+nsm-cep-service首先将数据进行正序
+进入不同的规则匹配逻辑
+any_match
+having_count
+follow_by
+
+
+
+关键技术：
+规则树的构建
+规则变更更新感知
+高效路由转发机制
+kafka消息流控
+client和server重试机制
+使用rocksDB存储状态
+follow-by的实现思路

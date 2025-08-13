@@ -1,0 +1,57 @@
+grpc-log-distributor/
+├── README.md
+├── pom.xml
+├── docs/                # 项目文档（设计、部署、接口说明等）
+│   └── ...
+├── scripts/             # 启动、测试、部署脚本
+│   ├── start_all.sh
+│   ├── stop_all.sh
+│   └── test_integration.sh
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/
+│   │   │       └── example/
+│   │   │           └── logdistributor/
+│   │   │               ├── api/              # gRPC和REST接口定义与实现
+│   │   │               │   ├── grpc/
+│   │   │               │   │   ├── LogServiceImpl.java
+│   │   │               │   │   ├── GrpcLogServer.java
+│   │   │               │   │   ├── GrpcLogClient.java
+│   │   │               │   │   └── ...
+│   │   │               │   └── rest/         # 如果有REST接口
+│   │   │               ├── core/             # 业务核心逻辑（如规则树、表达式解析、分发等）
+│   │   │               │   ├── RuleEngine.java
+│   │   │               │   ├── ExprTree.java
+│   │   │               │   ├── DnfUtils.java
+│   │   │               │   └── ...
+│   │   │               ├── kafka/            # Kafka相关的生产/消费/适配器
+│   │   │               │   ├── KafkaLogProducer.java
+│   │   │               │   ├── KafkaLogConsumer.java
+│   │   │               │   └── LogDataConsumer.java
+│   │   │               ├── config/           # 配置相关（如规则、Kafka、gRPC等）
+│   │   │               │   ├── RuleConfigLoader.java
+│   │   │               │   └── ...
+│   │   │               ├── util/             # 工具类
+│   │   │               │   ├── JsonUtils.java
+│   │   │               │   └── ...
+│   │   │               └── Main.java         # 启动入口
+│   │   ├── proto/                           # proto文件
+│   │   │   └── log.proto
+│   │   └── resources/                       # 配置、规则、日志等资源
+│   │       ├── rules/
+│   │       ├── application.properties
+│   │       └── ...
+│   └── test/
+│       ├── java/
+│       │   └── com/
+│       │       └── example/
+│       │           └── logdistributor/
+│       │               ├── api/
+│       │               ├── core/
+│       │               ├── kafka/
+│       │               └── ...              # 测试代码与主代码结构一致
+│       └── resources/
+│           └── ...                          # 测试用资源
+├── target/                                  # 构建输出目录（自动生成）
+└── kafka_bin/                               # 外部依赖（如Kafka二进制包，可考虑放到tools/或external/）

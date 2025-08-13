@@ -1,0 +1,44 @@
+{
+  "id": 1,
+  "name": "安全设备检测到主机弱口令",
+  "status": 1,
+  "ip": "127.0.0.1",
+  "threat_type": "账号弱口令",
+  "rule_settings": {
+    "template_id": "any_match",
+    "event_name": "终端告警",
+    "filter_condition": "xdr = \"否\" and (threat_type = \"弱口令\")"
+  },
+  "output_settings": {
+    "threat_name": "event.threat_name",
+    "alarm_device_list": "event.data_source",
+    "threat_info": "event.threat_info",
+    "attack_result": "event.attack_result",
+    "threat_type": "event.threat_type",
+    "victim_ip": "event._ip",
+    "attack_ip": "event.attack_ip",
+    "attack_tool": "event.attack_tool",
+    "host_ip": "event.host_ip",
+    "client_host_sign": "event.client_host_sign",
+    "host_name": "event.host_name",
+    "p_proc_command": "event.p_proc_command",
+    "proc_command": "event.proc_command",
+    "proc_path": "event.proc_path",
+    "p_pid": "event.p_pid",
+    "pid": "event.pid",
+    "proc_md5": "event.proc_md5",
+    "file_path": "event.file_path",
+    "file_md5": "event.file_md5",
+    "user_id": "event.user_id",
+    "user_name": "event.user_name",
+    "is_enable_all": true
+  },
+  "alarm_settings": {
+    "id_enable": true,
+    "alarm_name": "主机弱口令-${user_name}",
+    "alarm_info": "主机${host_ip}监测到弱口令",
+    "alarm_level": 1,
+    "alarm_suggest": "处置建议：1xxx  2xxx 3xxx",
+    "alarm_combine_rule": ""
+  }
+}

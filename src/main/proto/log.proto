@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package logdistributor;
+
+option java_package = "com.example.logdistributor.api.grpc";
+option java_outer_classname = "LogProto";
+
+message LogRequest {
+  string ip = 1;
+  string message = 2;
+}
+
+message LogResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message StreamLogRequest {
+  string ip = 1;
+  string message = 2;
+}
+
+message StreamLogResponse {
+  bool success = 1;
+  string message = 2;
+  int64 processed_count = 3;
+}
+
+service LogService {
+  rpc SendLog(LogRequest) returns (LogResponse);
+  rpc StreamSendLog(stream StreamLogRequest) returns (StreamLogResponse);
+}
